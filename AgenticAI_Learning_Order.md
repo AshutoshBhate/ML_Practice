@@ -40,8 +40,8 @@ Goal: Build an MCP server, connect clients to it, and explain how MCP differs fr
 
 MCP comes right after Phase 1 because it only builds on function calling. It doesn't need LangGraph or RAG.
 
-11. **What MCP is:** [1-understanding-mcp/README.md](MCP/1_crash-course/1-understanding-mcp/README.md), sections 1 to 3. What MCP is and the problem it solves.
-12. **Architecture:** [1-understanding-mcp/README.md](MCP/1_crash-course/1-understanding-mcp/README.md), sections 4 to 10. Hosts, clients and servers, the messages, and the transports (STDIO, SSE, Streamable HTTP).
+11. **What MCP is:** The official [What is MCP?](https://modelcontextprotocol.io/docs/getting-started/intro) page, then the short intro of [1-overview-and-sdk-v2/README.md](MCP/1_crash-course/1-overview-and-sdk-v2/README.md). What MCP is and the problem it solves.
+12. **Architecture:** The official [Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture) and the spec's [Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) page. Hosts, clients and servers, the messages, and the transports (STDIO, SSE, Streamable HTTP).
 13. **Your first server:** [server.ipynb](MCP/1_crash-course/2-server-stdio-http-sse/server.ipynb), which explains [server.py](MCP/1_crash-course/2-server-stdio-http-sse/server.py) line by line.
 14. **Connecting over STDIO:** [client-stdio.ipynb](MCP/1_crash-course/2-server-stdio-http-sse/client-stdio.ipynb).
 15. **Connecting over Streamable HTTP:** [client-streamable-http.ipynb](MCP/1_crash-course/2-server-stdio-http-sse/client-streamable-http.ipynb).
@@ -147,7 +147,7 @@ Tick each one once you can explain it out loud without looking.
 
 **MCP**
 - [ ] What MCP is and how it differs from function calling ([4-mcp-vs-function-calling/](MCP/1_crash-course/4-mcp-vs-function-calling/))
-- [ ] Host, client, server and the three transports ([1-understanding-mcp/README.md](MCP/1_crash-course/1-understanding-mcp/README.md))
+- [ ] Host, client, server and the three transports ([Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture))
 - [ ] Building a server with MCPServer, with a tool, a resource and a prompt ([3_projects/timezone/server.py](MCP/3_projects/timezone/server.py))
 - [ ] The raw handshake on the wire: initialize, notifications/initialized, tools/list ([probe.py](MCP/3_projects/timezone/probe.py))
 

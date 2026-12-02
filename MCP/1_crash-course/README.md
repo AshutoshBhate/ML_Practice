@@ -1,10 +1,10 @@
 # MCP Crash Course for Python Developers
 
-**MCP (Model Context Protocol) is an open standard for connecting LLM apps to tools and data.** This course explains it from zero, then builds servers and clients in Python with the official SDK (mcp 2.3.0). Every script has a notebook next to it that explains it step by step, with real outputs.
+**MCP (Model Context Protocol) is an open standard for connecting LLM apps to tools and data.** This course starts with a short intro, then builds servers and clients in Python with the official SDK (mcp 2.3.0). Every script has a notebook next to it that explains it step by step, with real outputs.
 
 ## The parts
 
-1. **[Understanding MCP](./1-understanding-mcp/README.md):** What MCP is, the host, client and server, tools, resources and prompts, the JSON-RPC messages and the transports. Its appendix covers the 2026-07-28 spec and mcp 2.x.
+1. **[Overview, and the move to SDK version 2](./1-overview-and-sdk-v2/README.md):** A short intro to MCP and to this course, and an appendix on what mcp 2.x changed in the course's Python code.
 2. **[A simple server and its clients](./2-server-stdio-http-sse/README.md):** A calculator server, with a client for stdio, Streamable HTTP and SSE.
 3. **[An OpenAI model using MCP tools](./3-openai-integration/README.md):** A host that hands an MCP server's tools to an OpenAI model.
 4. **[MCP vs plain function calling](./4-mcp-vs-function-calling/README.md):** The same tool, used both ways.

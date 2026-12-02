@@ -19,5 +19,5 @@ The count goes from 2 to 3, and the server's log starts with "Startup: Opening t
 
 ## The key ideas
 
-- **Client side:** `initialize()` is phase 1, the tool calls are phase 2, and leaving the `async with` blocks is phase 3. The newest spec (2026-07-28) drops the handshake: See the appendix of `../1-understanding-mcp/README.md`.
+- **Client side:** `initialize()` is phase 1, the tool calls are phase 2, and leaving the `async with` blocks is phase 3. The newest spec (2026-07-28) drops the handshake: See the spec's [Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) page.
 - **Server side:** A lifespan is an async context manager. The code before `yield` runs at startup, the code after it runs at shutdown, and what it yields is shared with every tool.
