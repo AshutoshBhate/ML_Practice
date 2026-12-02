@@ -4,3 +4,4 @@ codebase_walkthrough.md
 **/chroma_db/
 LangGraph/Tutorial (Vaibhav Mehra)/2_Agents/*.txt
 **/__pycache__/
+**/*.local.md

@@ -40,7 +40,7 @@ Goal: Build an MCP server, connect clients to it, and explain how MCP differs fr
 
 MCP comes right after Phase 1 because it only builds on function calling. It doesn't need LangGraph or RAG.
 
-11. **What MCP is:** The official [What is MCP?](https://modelcontextprotocol.io/docs/getting-started/intro) page, then the short intro of [1-overview-and-sdk-v2/README.md](MCP/1_crash-course/1-overview-and-sdk-v2/README.md). What MCP is and the problem it solves.
+11. **What MCP is:** The official [What is MCP?](https://modelcontextprotocol.io/docs/getting-started/intro) page, then the intro of the crash course's [README.md](MCP/1_crash-course/README.md). What MCP is and the problem it solves.
 12. **Architecture:** The official [Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture) and the spec's [Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) page. Hosts, clients and servers, the messages, and the transports (STDIO, SSE, Streamable HTTP).
 13. **Your first server:** [server.ipynb](MCP/1_crash-course/2-server-stdio-http-sse/server.ipynb), which explains [server.py](MCP/1_crash-course/2-server-stdio-http-sse/server.py) line by line.
 14. **Connecting over STDIO:** [client-stdio.ipynb](MCP/1_crash-course/2-server-stdio-http-sse/client-stdio.ipynb).
