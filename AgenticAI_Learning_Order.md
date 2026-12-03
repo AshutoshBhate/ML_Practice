@@ -42,14 +42,14 @@ MCP comes right after Phase 1 because it only builds on function calling. It doe
 
 11. **What MCP is:** The official [What is MCP?](https://modelcontextprotocol.io/docs/getting-started/intro) page, then the intro of the crash course's [README.md](MCP/1_crash-course/README.md). What MCP is and the problem it solves.
 12. **Architecture:** The official [Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture) and the spec's [Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) page. Hosts, clients and servers, the messages, and the transports (STDIO, SSE, Streamable HTTP).
-13. **Your first server:** [server.ipynb](MCP/1_crash-course/2-server-stdio-http-sse/server.ipynb), which explains [server.py](MCP/1_crash-course/2-server-stdio-http-sse/server.py) line by line.
-14. **Connecting over STDIO:** [client-stdio.ipynb](MCP/1_crash-course/2-server-stdio-http-sse/client-stdio.ipynb).
-15. **Connecting over Streamable HTTP:** [client-streamable-http.ipynb](MCP/1_crash-course/2-server-stdio-http-sse/client-streamable-http.ipynb).
-16. **Connecting over SSE (legacy, read last):** [client-sse.ipynb](MCP/1_crash-course/2-server-stdio-http-sse/client-sse.ipynb).
-17. **MCP tools inside an OpenAI call:** [server.ipynb](MCP/1_crash-course/3-openai-integration/server.ipynb) (the knowledge base tool), then [client-functions-one-question.ipynb](MCP/1_crash-course/3-openai-integration/client-functions-one-question.ipynb) (one question), then [client.ipynb](MCP/1_crash-course/3-openai-integration/client-class-many-questions.ipynb) (the same client as a class, with several questions over one connection).
-18. **MCP versus function calling:** [mcp-vs-function-calling.ipynb](MCP/1_crash-course/4-mcp-vs-function-calling/mcp-vs-function-calling.ipynb). The same `add` tool used both ways, side by side.
-19. **Running a server in Docker:** [docker.ipynb](MCP/1_crash-course/5-run-with-docker/docker.ipynb). The calculator server in a container over Streamable HTTP, with its `Dockerfile` and a client.
-20. **Lifecycle:** [lifecycle.ipynb](MCP/1_crash-course/6-lifecycle-management/lifecycle.ipynb). How servers and clients start up, run and shut down, with a lifespan that opens and closes a database.
+13. **Your first server:** [server.ipynb](MCP/1_crash-course/1-server-stdio-http-sse/server.ipynb), which explains [server.py](MCP/1_crash-course/1-server-stdio-http-sse/server.py) line by line.
+14. **Connecting over STDIO:** [client-stdio.ipynb](MCP/1_crash-course/1-server-stdio-http-sse/client-stdio.ipynb).
+15. **Connecting over Streamable HTTP:** [client-streamable-http.ipynb](MCP/1_crash-course/1-server-stdio-http-sse/client-streamable-http.ipynb).
+16. **Connecting over SSE (legacy, read last):** [client-sse.ipynb](MCP/1_crash-course/1-server-stdio-http-sse/client-sse.ipynb).
+17. **MCP tools inside an OpenAI call:** [server.ipynb](MCP/1_crash-course/2-openai-integration/server.ipynb) (the knowledge base tool), then [client-functions-one-question.ipynb](MCP/1_crash-course/2-openai-integration/client-functions-one-question.ipynb) (one question), then [client-class-many-questions.ipynb](MCP/1_crash-course/2-openai-integration/client-class-many-questions.ipynb) (the same client as a class, with several questions over one connection).
+18. **MCP versus function calling:** [mcp-vs-function-calling.ipynb](MCP/1_crash-course/3-mcp-vs-function-calling/mcp-vs-function-calling.ipynb). The same `add` tool used both ways, side by side.
+19. **Running a server in Docker:** [docker.ipynb](MCP/1_crash-course/4-run-with-docker/docker.ipynb). The calculator server in a container over Streamable HTTP, with its `Dockerfile` and a client.
+20. **Lifecycle:** [lifecycle.ipynb](MCP/1_crash-course/5-lifecycle-management/lifecycle.ipynb). How servers and clients start up, run and shut down, with a lifespan that opens and closes a database.
 21. **A real client:** [client.ipynb](MCP/2_stdio-npm-filesystem-localserver/client.ipynb). Starts the official Node.js filesystem server with `npx` over STDIO, then writes, reads, moves and searches files in a sandbox folder, and shows the server refusing a path outside it.
 22. **A server from a tutorial:** [Implementation_Details.ipynb](MCP/3_projects/youtube/Implementation_Details.ipynb), then [README.md](MCP/3_projects/youtube/README.md). An `MCPServer` server with one `get_transcript` tool, rewritten from a tutorial and run over stdio with a Python client. The README shows how to add it to Claude Code or Claude Desktop.
 23. **Your own server, end to end:** [Server_Implementation_Details.ipynb](MCP/3_projects/timezone/Server_Implementation_Details.ipynb), then [Client_Implementation_Details.ipynb](MCP/3_projects/timezone/Client_Implementation_Details.ipynb). A time zone server with one tool (`convert_time`), one resource (`zones://offices`) and one prompt (`plan_meeting`) over Streamable HTTP, run locally and in Docker. The client connects it to an OpenAI model with a tool loop, and `probe.py` checks it with the raw JSON-RPC handshake.
@@ -146,7 +146,7 @@ Tick each one once you can explain it out loud without looking.
 - [ ] The four workflow patterns, especially prompt chaining with gate checks and orchestrator-worker ([2-workflow-patterns/](LLM_Learning_Sandbox/2_Workflow_Patterns_Course/2-workflow-patterns/))
 
 **MCP**
-- [ ] What MCP is and how it differs from function calling ([4-mcp-vs-function-calling/](MCP/1_crash-course/4-mcp-vs-function-calling/))
+- [ ] What MCP is and how it differs from function calling ([3-mcp-vs-function-calling/](MCP/1_crash-course/3-mcp-vs-function-calling/))
 - [ ] Host, client, server and the three transports ([Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture))
 - [ ] Building a server with MCPServer, with a tool, a resource and a prompt ([3_projects/timezone/server.py](MCP/3_projects/timezone/server.py))
 - [ ] The raw handshake on the wire: initialize, notifications/initialized, tools/list ([probe.py](MCP/3_projects/timezone/probe.py))

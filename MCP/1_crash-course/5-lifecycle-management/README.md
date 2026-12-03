@@ -1,4 +1,4 @@
-# Part 6: Lifecycle management
+# Part 5: Lifecycle management
 
 Every MCP connection goes through three phases: Initialization (the handshake), operation (listing and calling tools), and shutdown. A server can also run its own code at startup and shutdown, called a lifespan, to open a resource once and close it cleanly. The notebook `lifecycle.ipynb` shows all of it, with real output.
 

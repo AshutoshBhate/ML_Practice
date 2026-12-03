@@ -1,4 +1,4 @@
-# Part 4: MCP vs plain function calling
+# Part 3: MCP vs plain function calling
 
 This folder answers "Calculate 25 + 17" twice, with the same `add` function from `tools.py`: Once with plain function calling, and once through an MCP server. The notebook `mcp-vs-function-calling.ipynb` puts the two side by side, with real outputs.
 

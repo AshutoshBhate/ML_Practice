@@ -6,7 +6,7 @@ To learn the protocol from zero, read the [MCP documentation](https://modelconte
 
 This course builds MCP servers and clients in Python with the official SDK, mcp 2.3.0. Every script has a notebook next to it that explains it step by step, with real outputs. Its clients speak protocol version [2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25); the newest version is [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), and the appendix says what changed.
 
-This README is Part 1: The overview, the setup, and the appendix. The code starts at Part 2.
+This README holds the overview, the setup and the appendix. The code is in Parts 1 to 5, one folder each.
 
 **Contents:**
 
@@ -18,11 +18,11 @@ This README is Part 1: The overview, the setup, and the appendix. The code start
 
 ## The parts
 
-2. **[A simple server and its clients](./2-server-stdio-http-sse/README.md):** A calculator server with MCPServer, and clients for stdio, Streamable HTTP and SSE. It's the only part with all three transports: The stdio client starts the server itself as its child process, and for the other two you start the server in a terminal and the client reaches it at `127.0.0.1:8050`.
-3. **[An OpenAI model using MCP tools](./3-openai-integration/README.md):** A host that connects an OpenAI model to an MCP server, handing the server's tools to the model as function-calling tools. Over stdio: The host starts the server as its child process.
-4. **[MCP vs plain function calling](./4-mcp-vs-function-calling/README.md):** The same tool, used both ways, side by side. The MCP side runs over stdio.
-5. **[Running the server in Docker](./5-run-with-docker/README.md):** The server in a container on your laptop, over Streamable HTTP, and the client reaches it at `127.0.0.1:8050`.
-6. **[Lifecycle management](./6-lifecycle-management/README.md):** Starting, running and closing servers and clients cleanly, with a lifespan that opens and closes a database. Over stdio.
+1. **[A simple server and its clients](./1-server-stdio-http-sse/README.md):** A calculator server with MCPServer, and clients for stdio, Streamable HTTP and SSE. It's the only part with all three transports: The stdio client starts the server itself as its child process, and for the other two you start the server in a terminal and the client reaches it at `127.0.0.1:8050`.
+2. **[An OpenAI model using MCP tools](./2-openai-integration/README.md):** A host that connects an OpenAI model to an MCP server, handing the server's tools to the model as function-calling tools. Over stdio: The host starts the server as its child process.
+3. **[MCP vs plain function calling](./3-mcp-vs-function-calling/README.md):** The same tool, used both ways, side by side. The MCP side runs over stdio.
+4. **[Running the server in Docker](./4-run-with-docker/README.md):** The server in a container on your laptop, over Streamable HTTP, and the client reaches it at `127.0.0.1:8050`.
+5. **[Lifecycle management](./5-lifecycle-management/README.md):** Starting, running and closing servers and clients cleanly, with a lifespan that opens and closes a database. Over stdio.
 
 The `MCP` folder has three more folders next to the course:
 
@@ -44,11 +44,11 @@ conda activate Omega_env
 pip install -r requirements.txt
 ```
 
-`requirements.txt` pins mcp 2.3.0 (the official [Python SDK](https://github.com/modelcontextprotocol/python-sdk)) and openai 2.32.0. Parts 3 and 4 call OpenAI, so they need `OPENAI_API_KEY` in `1_crash-course/.env`. Run each part's commands from that part's folder, and use the Omega_env kernel for the notebooks.
+`requirements.txt` pins mcp 2.3.0 (the official [Python SDK](https://github.com/modelcontextprotocol/python-sdk)) and openai 2.32.0. Parts 2 and 3 call OpenAI, so they need `OPENAI_API_KEY` in `1_crash-course/.env`. Run each part's commands from that part's folder, and use the Omega_env kernel for the notebooks.
 
 A few parts need one more thing:
 
-- **Part 5:** Docker Desktop.
+- **Part 4:** Docker Desktop.
 - **2_stdio-npm-filesystem-localserver:** Node.js, for `npx`.
 - **3_projects/youtube:** `pip install youtube-transcript-api==1.2.4`.
 
@@ -56,7 +56,7 @@ A few parts need one more thing:
 
 ## Appendix: The Python SDK, mcp 1.x to 2.x
 
-> **Read this last.** Come back to it only after you've worked through Parts 2 to 6. The course code now runs on mcp 2.3.0. Its clients still open with the `initialize` handshake of protocol 2025-11-25. A.7 says what the move from mcp 1.27.0 changed in this folder.
+> **Read this last.** Come back to it only after you've worked through Parts 1 to 5. The course code now runs on mcp 2.3.0. Its clients still open with the `initialize` handshake of protocol 2025-11-25. A.7 says what the move from mcp 1.27.0 changed in this folder.
 
 Two separate things changed, and it helps to keep them apart:
 
@@ -223,7 +223,7 @@ True Error executing tool divide: b must not be zero
 - **Timeouts:** They're plain seconds (`read_timeout_seconds=30.0`) instead of `timedelta(seconds=30)`.
 - **The error class:** `McpError` (imported from `mcp.shared.exceptions`) became `MCPError` (imported from `mcp`).
 - **`streamable_http_client`:** It gives back two streams, `read` and `write`. The function that returned the session ID is gone, so the ID only shows in the server's log.
-- **Plain `def` tools run in a worker thread:** An object that works only in the thread that created it, like a SQLite connection opened in a lifespan, then needs `check_same_thread=False` (Part 6).
+- **Plain `def` tools run in a worker thread:** An object that works only in the thread that created it, like a SQLite connection opened in a lifespan, then needs `check_same_thread=False` (Part 5).
 - **No per-request log line:** The server no longer prints "Processing request of type ..." for each request.
 
 ### A.6 Mixing old and new

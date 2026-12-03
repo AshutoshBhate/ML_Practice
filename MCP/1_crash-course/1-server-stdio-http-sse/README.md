@@ -1,4 +1,4 @@
-# Part 2: A simple MCP server and its clients
+# Part 1: A simple MCP server and its clients
 
 This folder has one MCP server, `server.py`, with one tool (`add`), and one client for each transport. Each client comes as a `.py` script for quick lookup and a notebook that explains it step by step, with real outputs.
 
